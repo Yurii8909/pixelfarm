@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пиксельная Ферма: Долина Солнца</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div class="hud-top">
+  <div class="panel stats">
+    <div class="stat gold">🪙 <b id="ui-gold">0</b></div>
+    <div class="stat eng">⚡ <b id="ui-energy">100</b>/<span id="ui-emax">100</span></div>
+    <div class="stat hp">❤ <b id="ui-hp">100</b>/<span id="ui-hpmax">100</span><span class="hpbar"><i id="ui-hpbar"></i></span></div>
+    <div class="stat day">☀️ День <b id="ui-day">1</b> <span id="ui-time">06:00</span></div>
+    <div class="stat" id="ui-weather">🌤 Ясно</div>
+    <div class="stat">🌳 <b id="ui-wood">0</b></div>
+    <div class="stat">⛰ <b id="ui-stone">0</b></div>
+    <div class="stat">🏰 <b id="ui-def">0</b></div>
+    <div class="stat">🧑‍🌾 <b id="ui-workers">0</b></div>
+    <div class="stat lvl">⭐ Ур.<b id="ui-level">1</b><span class="xpbar"><i id="ui-xp"></i></span></div>
+  </div>
+  <div class="panel menu">
+    <button class="btn" data-modal="market">🛒 Рынок</button>
+    <button class="btn" data-modal="build">🔨 Постройки</button>
+    <button class="btn" data-modal="barn">📦 Амбар (<span id="ui-barn">0</span>)</button>
+    <button class="btn" data-modal="animals">🐔 Животные</button>
+    <button class="btn" data-modal="garage">🚜 Гараж</button>
+    <button class="btn" data-modal="people">🧑‍🌾 Люди</button>
+    <button class="btn" data-modal="army">⚔️ Армия</button>
+    <button class="btn" data-modal="upgrades">⬆ Улучшения</button>
+    <button class="btn" data-modal="tech">🛠 Машины</button>
+    <button class="btn" data-modal="invest">📈 Инвестиции</button>
+    <button class="btn sleep" id="btn-sleep">🌙 Спать</button>
+  </div>
+</div>
+
+<div class="panel quest-box">
+  <div class="quest-title"><span id="ui-quest-title">📖 Сюжет</span><span id="ui-quest-ch">Гл. 1</span></div>
+  <div class="quest-desc" id="ui-quest-desc">...</div>
+  <div class="quest-prog" id="ui-quest-prog">Прогресс: 0 / 4</div>
+  <div class="quest-reward" id="ui-quest-reward"></div>
+</div>
+
+<div class="hud-bottom">
+  <div class="panel drive-panel" id="drive-panel" style="display:none">
+    <span id="drive-name">🚗 За рулём</span>
+    <span class="drive-keys">WASD — движение · E — выйти · F — действие</span>
+    <button class="btn secondary mini" id="drive-exit">Выйти</button>
+  </div>
+  <div class="panel seed-bar" id="seed-bar" style="display:none"></div>
+  <div class="panel toolbar">
+    <button class="btn tool-btn active" data-tool="hand"><span class="ti">✋</span>Сбор</button>
+    <button class="btn tool-btn" data-tool="hoe"><span class="ti">⛏</span>Мотыга</button>
+    <button class="btn tool-btn" data-tool="water"><span class="ti">💧</span>Лейка</button>
+    <button class="btn tool-btn" data-tool="seed"><span class="ti">🌱</span>Семена</button>
+    <button class="btn tool-btn" data-tool="axe"><span class="ti">⚒</span>Топор</button>
+    <button class="btn tool-btn" data-tool="fish"><span class="ti">🎣</span>Рыбалка</button>
+    <button class="btn tool-btn" data-tool="fence"><span class="ti">🌳</span>Забор</button>
+    <button class="btn tool-btn" data-tool="asphalt"><span class="ti">🛣</span>Асфальт</button>
+    <button class="btn tool-btn" data-tool="land"><span class="ti">🗺</span>Земля</button>
+    <button class="btn tool-btn" data-tool="hunt"><span class="ti">🏹</span>Охота</button>
+  </div>
+</div>
+
+<div class="panel minimap-wrap">
+  <canvas id="minimap" width="160" height="160"></canvas>
+  <div class="mm-note">Карта 160×160 · WASD / мышь</div>
+</div>
+
+<div class="panel hint" id="hint"></div>
+
+<div class="panel dialog-box" id="dialog-box">
+  <div class="dialog-speaker" id="dialog-speaker">Дед Егор</div>
+  <div class="dialog-text" id="dialog-text"></div>
+  <div class="dialog-actions"><button class="btn" id="dialog-ok">Понятно!</button></div>
+</div>
+
+<div class="panel place-banner" id="place-banner" style="display:none">
+  <span id="place-text"></span>
+  <button class="btn secondary" id="place-cancel">Отмена (Esc)</button>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="panel modal">
+    <div class="modal-head">
+      <h2 id="modal-title">Магазин</h2>
+      <button class="btn secondary" id="modal-close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="sprites.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script src="systems_core.js"></script>
+<script src="systems_sim.js"></script>
+<script src="systems_render.js"></script>
+<script src="systems_ui.js"></script>
+</body>
+</html>
